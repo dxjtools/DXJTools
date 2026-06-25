@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_login.xml — DXJ TOOLS Login Screen
+    Konsep: dark (hitam pekat), aksen merah, font tebal modern
+-->
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/darker"
+    android:fitsSystemWindows="false">
+
+    <!-- ── BACKGROUND GLOW DEKORATIF (merah redup di atas) ── -->
+    <View
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="-100dp"
+        android:alpha="0.18"
+        android:background="@drawable/glow_red_circle"/>
+
+    <!-- ── SCROLLABLE KONTEN ── -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingLeft="28dp"
+            android:paddingRight="28dp"
+            android:paddingTop="80dp"
+            android:paddingBottom="40dp">
+
+            <!-- ── LOGO / BRAND ── -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginBottom="12dp">
+
+                <!-- Icon lingkaran merah -->
+                <androidx.cardview.widget.CardView
+                    xmlns:app="http://schemas.android.com/apk/res-auto"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    app:cardBackgroundColor="#1A0000"
+                    app:cardCornerRadius="40dp"
+                    app:cardElevation="16dp"
+                    android:layout_marginBottom="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="⚡"
+                        android:textSize="36sp"/>
+                </androidx.cardview.widget.CardView>
+
+                <!-- App Name -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DXJ TOOLS"
+                    android:textColor="@color/primary"
+                    android:textSize="38sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.12"
+                    android:fontFamily="sans-serif-condensed"/>
+
+                <!-- Tagline -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PRO GAMING OPTIMIZER"
+                    android:textColor="#CC4444"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.25"
+                    android:fontFamily="sans-serif-condensed"
+                    android:layout_marginTop="2dp"/>
+
+            </LinearLayout>
+
+            <!-- ── DIVIDER ── -->
+            <View
+                android:layout_width="60dp"
+                android:layout_height="2dp"
+                android:background="@color/primary"
+                android:layout_marginBottom="36dp"
+                android:alpha="0.6"/>
+
+            <!-- ── CARD LOGIN ── -->
+            <androidx.cardview.widget.CardView
+                xmlns:app="http://schemas.android.com/apk/res-auto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#0F0F0F"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="20dp">
+
+                <LinearLayout
+                    android:id="@+id/layout_form"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <!-- Judul form -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MASUK KE AKUN"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.08"
+                        android:fontFamily="sans-serif-condensed"
+                        android:layout_marginBottom="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Masukan kredensial lisensi kamu"
+                        android:textColor="@color/gray"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif"
+                        android:layout_marginBottom="24dp"/>
+
+                    <!-- Label Username -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="USERNAME"
+                        android:textColor="#CC4444"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.15"
+                        android:fontFamily="sans-serif-condensed"
+                        android:layout_marginBottom="6dp"/>
+
+                    <!-- Input Username -->
+                    <EditText
+                        android:id="@+id/et_username"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/input_login_bg"
+                        android:hint="Masukan username"
+                        android:hintTextColor="#555555"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:fontFamily="sans-serif"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:imeOptions="actionNext"
+                        android:layout_marginBottom="16dp"/>
+
+                    <!-- Label Password -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PASSWORD"
+                        android:textColor="#CC4444"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.15"
+                        android:fontFamily="sans-serif-condensed"
+                        android:layout_marginBottom="6dp"/>
+
+                    <!-- Input Password -->
+                    <EditText
+                        android:id="@+id/et_password"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/input_login_bg"
+                        android:hint="Masukan password"
+                        android:hintTextColor="#555555"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:fontFamily="sans-serif"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:inputType="textPassword"
+                        android:maxLines="1"
+                        android:imeOptions="actionDone"
+                        android:layout_marginBottom="8dp"/>
+
+                    <!-- Status / error text -->
+                    <TextView
+                        android:id="@+id/tv_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="@color/gray"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif"
+                        android:visibility="gone"
+                        android:layout_marginBottom="16dp"/>
+
+                    <!-- Progress bar -->
+                    <ProgressBar
+                        android:id="@+id/progress_login"
+                        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="3dp"
+                        android:indeterminate="true"
+                        android:progressTint="@color/primary"
+                        android:indeterminateTint="@color/primary"
+                        android:visibility="gone"
+                        android:layout_marginBottom="16dp"/>
+
+                    <!-- Tombol Login -->
+                    <Button
+                        android:id="@+id/btn_login"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:background="@drawable/btn_login_red"
+                        android:text="MASUK"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.15"
+                        android:fontFamily="sans-serif-condensed"
+                        android:elevation="6dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── POWERED BY ── -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="28dp">
+
+                <View
+                    android:layout_width="30dp"
+                    android:layout_height="1dp"
+                    android:background="@color/border"
+                    android:layout_marginEnd="10dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SECURED BY KEYAUTH"
+                    android:textColor="#444444"
+                    android:textSize="10sp"
+                    android:letterSpacing="0.2"
+                    android:fontFamily="sans-serif-condensed"/>
+
+                <View
+                    android:layout_width="30dp"
+                    android:layout_height="1dp"
+                    android:background="@color/border"
+                    android:layout_marginStart="10dp"/>
+            </LinearLayout>
+
+            <!-- Version -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="v3.1.0"
+                android:textColor="#333333"
+                android:textSize="10sp"
+                android:fontFamily="sans-serif-condensed"
+                android:layout_marginTop="6dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</RelativeLayout>

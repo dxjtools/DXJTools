@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/darker">
+
+    <!-- SCROLL CONTENT -->
+    <ScrollView
+        android:id="@+id/scroll_main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottom_nav"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- HEADER -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="DXJ TOOLS"
+                        android:textColor="@color/primary"
+                        android:textSize="36sp"
+                        android:letterSpacing="0.10"
+                        android:fontFamily="sans-serif-condensed"
+                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Version 3.1.0 (Stable)"
+                        android:textColor="@color/gray"/>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btn_power"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="@android:color/transparent"
+                    android:text="⏻"
+                    android:textColor="@color/primary"
+                    android:textSize="24sp"/>
+            </RelativeLayout>
+
+            <!-- ===== HOME TAB ===== -->
+            <LinearLayout
+                android:id="@+id/tab_home"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Welcome Banner -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardBackgroundColor="@color/banner_bg"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="8dp"
+                    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Selamat Datang! 👋"
+                            android:textColor="@color/white"
+                            android:textSize="22sp"
+                            android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Tools optimasi performa &amp; kontrol game profesional"
+                            android:textColor="@color/gray"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/badge_bg"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="6dp"
+                            android:text="🔴 Sistem Aktif &amp; Siap Digunakan"
+                            android:textColor="@color/white"
+                            android:textSize="13sp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Status Grid -->
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="2"
+                    android:layout_marginBottom="16dp">
+
+                    <include layout="@layout/item_status_card" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_marginEnd="8dp"/>
+                    <include layout="@layout/item_status_card2" android:layout_width="0dp" android:layout_columnWeight="1"/>
+                    <include layout="@layout/item_status_card3" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_marginEnd="8dp" android:layout_marginTop="8dp"/>
+                    <include layout="@layout/item_status_card4" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_marginTop="8dp"/>
+                </GridLayout>
+
+                <!-- Support -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/dark"
+                    app:cardCornerRadius="16dp"
+                    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Support Team"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Ikuti kami untuk update terbaru"
+                            android:textColor="@color/gray"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:layout_marginEnd="12dp"
+                                android:background="@drawable/btn_wa"
+                                android:text="WA"
+                                android:textColor="@color/green"
+                                android:textSize="10sp"/>
+
+                            <Button
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:background="@drawable/btn_tiktok"
+                                android:text="TT"
+                                android:textColor="@color/white"
+                                android:textSize="10sp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- ===== TOOLS TAB ===== -->
+            <LinearLayout
+                android:id="@+id/tab_tools"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Game Selection -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <include layout="@layout/item_game_card" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="8dp"/>
+                    <include layout="@layout/item_game_card2" android:layout_width="0dp" android:layout_weight="1"/>
+                </LinearLayout>
+
+                <!-- Toggle Cards -->
+                <include layout="@layout/item_toggle_card" android:id="@+id/card_easy_drag"/>
+                <include layout="@layout/item_toggle_card2" android:id="@+id/card_drag_hs"/>
+                <include layout="@layout/item_toggle_card3" android:id="@+id/card_fps_boost"/>
+                <include layout="@layout/item_toggle_card4" android:id="@+id/card_sensi_tuning"/>
+                <include layout="@layout/item_toggle_card5" android:id="@+id/card_max_perf"/>
+
+                <!-- DPI Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/dark"
+                    app:cardCornerRadius="16dp"
+                    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:id="@+id/dpi_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_toStartOf="@+id/toggle_dpi"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Setting DPI &amp; Resolution"
+                                android:textColor="@color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Mengatur DPI dan resolusi layar"
+                                android:textColor="@color/gray"
+                                android:textSize="13sp"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="⚠ Memerlukan akses Root / Shizuku"
+                                android:textColor="@color/primary"
+                                android:textSize="11sp"/>
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/toggle_dpi"
+                            android:layout_width="52dp"
+                            android:layout_height="28dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:background="@drawable/toggle_off"/>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- DPI Panel -->
+                <LinearLayout
+                    android:id="@+id/panel_dpi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/dark"
+                        app:cardCornerRadius="16dp"
+                        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Reset Resolusi &amp; DPI"
+                                android:textColor="@color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"/>
+
+                            <Button
+                                android:id="@+id/btn_reset_all"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:background="@drawable/btn_blue"
+                                android:text="RESET ALL"
+                                android:textColor="@color/white"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:text="Resolusi Changer"
+                                android:textColor="@color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginTop="8dp">
+
+                                <EditText
+                                    android:id="@+id/et_width"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginEnd="8dp"
+                                    android:background="@drawable/input_bg"
+                                    android:hint="Width"
+                                    android:inputType="number"
+                                    android:padding="12dp"
+                                    android:textColor="@color/white"
+                                    android:textColorHint="@color/gray"/>
+
+                                <EditText
+                                    android:id="@+id/et_height"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/input_bg"
+                                    android:hint="Height"
+                                    android:inputType="number"
+                                    android:padding="12dp"
+                                    android:textColor="@color/white"
+                                    android:textColorHint="@color/gray"/>
+                            </LinearLayout>
+
+                            <Button
+                                android:id="@+id/btn_apply_res"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/btn_blue"
+                                android:text="APPLY RESOLUSI"
+                                android:textColor="@color/white"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:text="DPI Changer"
+                                android:textColor="@color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"/>
+
+                            <EditText
+                                android:id="@+id/et_dpi"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/input_bg"
+                                android:hint="Masukkan nilai DPI"
+                                android:inputType="number"
+                                android:padding="12dp"
+                                android:textColor="@color/white"
+                                android:textColorHint="@color/gray"/>
+
+                            <Button
+                                android:id="@+id/btn_apply_dpi"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/btn_blue"
+                                android:text="APPLY DPI"
+                                android:textColor="@color/white"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <!-- Sensi Recommendation Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/dark"
+                    app:cardCornerRadius="16dp"
+                    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_toStartOf="@+id/toggle_sensi_rec"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Sensi Recommendation"
+                                android:textColor="@color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Rekomendasi sensitivitas terbaik berdasarkan device"
+                                android:textColor="@color/gray"
+                                android:textSize="13sp"/>
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/toggle_sensi_rec"
+                            android:layout_width="52dp"
+                            android:layout_height="28dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:background="@drawable/toggle_off"/>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Sensi Panel -->
+                <LinearLayout
+                    android:id="@+id/panel_sensi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/dark"
+                        app:cardCornerRadius="16dp"
+                        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Rekomendasi Sensitivitas"
+                                android:textColor="@color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:layout_marginBottom="12dp"/>
+
+                            <include layout="@layout/item_sensi_row" android:id="@+id/sensi_general"/>
+                            <include layout="@layout/item_sensi_row2"/>
+                            <include layout="@layout/item_sensi_row3"/>
+                            <include layout="@layout/item_sensi_row4"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== SETTINGS TAB ===== -->
+            <LinearLayout
+                android:id="@+id/tab_settings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Monitoring Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/dark"
+                    app:cardCornerRadius="16dp"
+                    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_toStartOf="@+id/toggle_monitoring"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Monitoring ROG"
+                                android:textColor="@color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Tampilkan CPU, RAM, Battery, Temp realtime"
+                                android:textColor="@color/gray"
+                                android:textSize="13sp"/>
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/toggle_monitoring"
+                            android:layout_width="52dp"
+                            android:layout_height="28dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:background="@drawable/toggle_off"/>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Monitoring Display -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/secondary"
+                    app:cardCornerRadius="16dp"
+                    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Live Monitor"
+                            android:textColor="@color/primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="8dp"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView android:id="@+id/tv_cpu" android:layout_width="0dp" android:layout_weight="1" android:textColor="@color/white" android:textSize="12sp" android:text="CPU: -"/>
+                            <TextView android:id="@+id/tv_ram" android:layout_width="0dp" android:layout_weight="1" android:textColor="@color/white" android:textSize="12sp" android:text="RAM: -"/>
+                            <TextView android:id="@+id/tv_batt" android:layout_width="0dp" android:layout_weight="1" android:textColor="@color/white" android:textSize="12sp" android:text="Batt: -"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="6dp">
+
+                            <TextView android:id="@+id/tv_temp" android:layout_width="0dp" android:layout_weight="1" android:textColor="@color/white" android:textSize="12sp" android:text="Temp: -"/>
+                            <TextView android:id="@+id/tv_fps" android:layout_width="0dp" android:layout_weight="1" android:textColor="@color/white" android:textSize="12sp" android:text="FPS: -"/>
+                            <TextView android:id="@+id/tv_time" android:layout_width="0dp" android:layout_weight="1" android:textColor="@color/white" android:textSize="12sp" android:text="--:--:--"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Crosshair Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/dark"
+                    app:cardCornerRadius="16dp"
+                    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_toStartOf="@+id/toggle_crosshair"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Crosshair Overlay"
+                                android:textColor="@color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Tampilkan crosshair di atas semua aplikasi"
+                                android:textColor="@color/gray"
+                                android:textSize="13sp"/>
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/toggle_crosshair"
+                            android:layout_width="52dp"
+                            android:layout_height="28dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:background="@drawable/toggle_off"/>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Crosshair Panel -->
+                <LinearLayout
+                    android:id="@+id/panel_crosshair"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/dark"
+                        app:cardCornerRadius="16dp"
+                        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Crosshair aktif sebagai overlay"
+                                android:textColor="@color/primary"
+                                android:textSize="14sp"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Crosshair akan tampil di atas game Free Fire kamu secara realtime."
+                                android:textColor="@color/gray"
+                                android:textSize="13sp"
+                                android:layout_marginTop="6dp"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                <!-- LOGOUT CARD -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="#1A0000"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="6dp"
+                    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="AKUN"
+                            android:textColor="#CC4444"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.15"
+                            android:fontFamily="sans-serif-condensed"
+                            android:layout_marginBottom="12dp"/>
+
+                        <Button
+                            android:id="@+id/btn_logout"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:background="@drawable/btn_login_red"
+                            android:text="KELUAR / LOGOUT"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.1"
+                            android:fontFamily="sans-serif-condensed"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- BOTTOM NAVIGATION -->
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@color/dark"
+        android:orientation="horizontal"
+        android:paddingVertical="8dp">
+
+        <Button
+            android:id="@+id/btn_nav_home"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="🏠 Home"
+            android:textColor="@color/primary"
+            android:textSize="12sp"/>
+
+        <Button
+            android:id="@+id/btn_nav_tools"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="🔧 Tools"
+            android:textColor="@color/gray"
+            android:textSize="12sp"/>
+
+        <Button
+            android:id="@+id/btn_nav_settings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="⚙ Settings"
+            android:textColor="@color/gray"
+            android:textSize="12sp"/>
+    </LinearLayout>
+
+</RelativeLayout>

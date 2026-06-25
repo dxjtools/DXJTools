@@ -1,0 +1,2 @@
+rootProject.name = "DXJ TOOLS"
+include ':app'

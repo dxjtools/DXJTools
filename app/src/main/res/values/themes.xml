@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DXJTools" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/accent</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:windowBackground">@color/darker</item>
+        <item name="android:statusBarColor">@color/darker</item>
+        <item name="android:navigationBarColor">@color/dark</item>
+        <!-- Font modern condensed untuk seluruh app -->
+        <item name="android:fontFamily">sans-serif-condensed</item>
+    </style>
+
+    <!-- Style untuk TextView header / bold -->
+    <style name="TextHeader" parent="Widget.AppCompat.TextView">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <!-- Style untuk label kecil uppercase -->
+    <style name="TextLabel" parent="Widget.AppCompat.TextView">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.15</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+</resources>
